@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
 - Install the [state-prototyping CLI v0.2.0](https://github.com/Kevin-Umali/state-prototyping/releases/tag/v0.2.0) before upgrading. The skill now ships instructions and references only. The Codex edit hook runs when the CLI is on your PATH.
 - Run UI journeys with real components, choose the next result before submitting, and test recovery in full screen. Compare changes, annotate states and protect approved areas with locks.
