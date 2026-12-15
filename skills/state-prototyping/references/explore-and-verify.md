@@ -15,12 +15,12 @@ One state per user-visible branch, not per boolean combination. A view that impo
 
 ## Verify
 
-Check behavior, not just that controls exist.
+Check behavior. Skip checks for sides the user excluded.
 
 - [ ] Before imports production unchanged and nothing from `mirror/`. Fixtures supply data and callbacks only.
 - [ ] Each changed file is in `mirror/` at its project path, in the project's conventions, with production imports and no patches. Views take a view model; new tokens and shared components exist before use.
-- [ ] Every number is in `spec.js`, none in `notes.js`; every mirror file has a move. `check-prototype` shows no errors or stale mirrors.
-- [ ] `measure-prototype --mode values` passes for each locked area.
+- [ ] Every number is in `spec.js`, none in `notes.js`; every mirror file has a move. `state-prototyping validate` shows no errors or stale mirrors.
+- [ ] `state-prototyping verify --mode values` passes for each locked area.
 - [ ] Each state renders its fixture; reset and deep links land on the right state; held pending can be exited.
 - [ ] Success, failure, conflict and retry work. Failures keep the input. Validation and disabled actions match production.
 - [ ] No unexpected requests, console errors or storage writes.

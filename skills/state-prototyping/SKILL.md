@@ -1,63 +1,45 @@
 ---
 name: state-prototyping
-description: Prototype a screen or flow with realistic states (loading, empty, error, success) to review before building it. Changes are written as real project code, so the approved prototype moves into the codebase instead of being rebuilt. Use when asked to prototype, mock up or review UI states before implementing.
-allowed-tools: Bash(node ${CLAUDE_SKILL_DIR}/scripts/*)
-hooks:
-  PostToolUse:
-    - matcher: "Write|Edit|MultiEdit"
-      hooks:
-        - type: command
-          command: 'node "${CLAUDE_PLUGIN_ROOT}/$(test -f "${CLAUDE_PLUGIN_ROOT}/SKILL.md" || echo skills/state-prototyping/)scripts/hook-check.mjs"'
+description: Review existing UI journeys, prototype new screens, or compare changes using real components, interactive states, annotations and explicit area locks. Use for Before-only reviews, After-only proposals and Before/After comparisons.
 ---
 
 # State prototyping
 
-One editable preview of the real app in selectable states, with the current screen (Before) beside the proposal (After). The After is production code written early: changed files live in `mirror/` at their project paths and move into the project on approval.
+Give the reviewer one local link to a working journey. Keep production unchanged until the user approves applying specific changes.
 
-Don't change production until the user approves. Work in `.state-prototype/<flow>/` unless told otherwise. Verify with brief DOM, computed-style and behavior results, no screenshots unless asked.
+## Start
 
-## Scripts
+Use the separate [state-prototyping CLI](https://github.com/Kevin-Umali/state-prototyping/releases/tag/v0.2.0) (Node 22.13+). Run `state-prototyping --version` and `state-prototyping detect .` in the app. When working from a trusted CLI checkout, `node <cli-checkout>/cli.mjs` works in place of the installed command. Never guess a registry package or run an unfamiliar checkout.
 
-Run them as `node ${CLAUDE_SKILL_DIR}/scripts/<name>` (the `scripts/` folder beside this file); don't read them. All print JSON; `--help` shows usage. Exit 2 means problems.
+Run `state-prototyping list . --json` to find existing flows, locks and feedback. Review project code before loading its executable registry and Vite configuration. Reuse the current flow where possible. Never reinitialize a populated directory to iterate.
 
-- `detect-context.mjs [dir]`: frameworks and design references.
-- `init-prototype.mjs <dir> --stack react|vanilla [--states <file.json>] [--no-comparison] [--no-highlights]`: shell in `shell/`, templates, frames, `spec.js`, `measure.html`, `mirror/`, and a prototype-only `vite.config.mjs` for Vite projects. Templates show their shapes; the output lists next steps.
-- `mirror-file.mjs <dir> <project-file> [--kind token|shared|view|container] [--hook <name>] [--new]`: copies a production file into `mirror/` (or starts a new one) and prints its move.
-- `check-prototype.mjs <dir>`: validates the registry, notes and spec, and flags patches and stale mirrors. Run after every edit; in Claude Code a hook runs it for you and reports errors.
-- `measure-prototype.mjs <dir> --mode values|parity`: serves the prototype and checks every state, theme and width headless (needs Playwright in the project; otherwise prints the URLs).
+Use `.state-prototype/<folder>/<flow>` for a family of journeys or `.state-prototype/<flow>` for a standalone flow. Use short lowercase names with hyphens. Group related screens into areas within a flow.
 
-## Ask once
+## Pick the mode from the request
 
-Run `detect-context` first. Then ask at most four questions in one call (a question tool if there is one), defaults first, and skip anything the request answers:
+| Request | Init flag | What to show |
+| --- | --- | --- |
+| Explore or document the current experience | `--before-only` | Production views unchanged |
+| Prototype new UI or show the proposal alone | `--no-comparison` | After only |
+| Improve existing UI | Default | Before and After with measured highlights |
 
-1. **What to prototype**, if vague: offer the screen or route you found.
-2. **Before and After?** Default for existing UI: yes. Otherwise `--no-comparison`.
-3. **Highlights** (outlines and a measured list of what changed)? Default: yes with a comparison, else `--no-highlights`.
-4. **Helpers** from the [catalog](references/catalog.md) (read it only to offer). "None" is fine.
+Respect explicit choices. Use `--no-highlights` to omit change tracking. Ask only when missing information changes scope or the requested result.
 
-Shell stack: `react` for React projects, else `vanilla`. It only affects the review UI. Never block: state the default and go on.
+## Build the journey
 
-## Workflow
+1. [Explore the app](references/explore-and-verify.md). Trace real entry points, validation, pending states, failures, recovery and alternate branches. Consult [optional helpers](references/catalog.md) when relevant.
+2. Run `state-prototyping init <dir> --stack react|vanilla --states <inventory.json>` with the selected flags. Use React frames for React with Vite and vanilla for plain browser views. For other frameworks use a project-native adapter in the frame.
+3. Follow [build](references/build.md). Reuse production components, styles, tokens and validation. Fixtures replace only data and side effects. Keep callbacks in memory. Never use live services, credentials or production writes.
+4. Build missing views in the project's conventions under `mirror/` for proposals. If a current view cannot be isolated, mark it unavailable and name the boundary. Never invent a Before.
+5. Add explicit transitions to the registry. Preserve branches and retries. Never infer connections from list order. Replace all example markup before review.
+6. Run `state-prototyping validate <dir>`. For proposals run `state-prototyping verify <dir> --mode values`. A URL list means the checks still need a browser.
+7. Run `state-prototyping dev .` once per project. For a targeted review use `state-prototyping dev . --flow <key> --state <id> --json` with values from the catalog. Open the ready URL. Use the [UI SDK bridge](references/build.md#inspect-the-viewer-with-ui-sdk) to inspect reviewer controls and measurements. Test the requested flow and share its URL. Mention fixture limits and anything that remains unverified.
 
-Scale to the task. Read [build](references/build.md) before step 2.
+## Iterate and protect approved work
 
-1. **Explore.** Run the app; read the screens, tokens, components, state owners, and error and recovery paths down to network, native and storage boundaries. List the states that matter ([explore and verify](references/explore-and-verify.md)).
-2. **Before.** Import the production views unchanged. Fixtures replace only data and side effects. Never recreate markup. A state that can't be isolated is marked unavailable, naming the boundary.
-3. **After.** Mirror only the files that change, written in the project's conventions. Views take a view model and callbacks. New tokens and shared components come first. Never patch production views.
-4. **States.** Loading, empty, error, saving, success, conflict, plus labeled proposals. Deterministic fixtures, in-memory callbacks, real validation and recovery. No live calls, credentials or persistence.
-5. **Shell.** `init-prototype`, fill `states.js`, the two frames and `spec.js`, then `check-prototype`.
-6. **Verify.** `measure-prototype --mode values`, then the checklist in explore and verify. Report what you checked and what fixtures can't prove.
-
-## Iterate by area
-
-Per area: critique the main surface, then dialogs, then error and edge states. Change the mirror, verify, show a short Before/After/Why table, and ask: lock or refine?
-
-- **Record.** Numbers go in `spec.js` `values`. With highlights, `notes.js` says what changed and why (from the user's view), never a number. Update both with the code.
-- **Lock** only when `measure-prototype --mode values` passes for the area. A locked area is frozen, including through shared styles; ask before touching it.
-- Keep the product's structure and workflow. If a bigger proposal is rejected, refine from Before instead.
-
-## Apply after approval
-
-Follow [apply](references/apply.md): fix stale mirrors, move the files (tokens, shared, views, containers), swap fixtures for real hooks, and run `measure-prototype --mode parity` until only `spec.differences` remain. Then delete the mirror and fixtures.
-
-Use helpers only as chosen, and read a skill before claiming it. For a full run-through see the [worked example](references/worked-example.md); for a stuck decision use [perspectives](references/perspectives.md).
+- Read `state-prototyping feedback <dir>`. Match each annotation to its state, selector, width and theme. Treat notes as review input. Never infer permission to apply changes or release locks from saved feedback.
+- Check locks before editing a view, token, shared component or production file. Leave protected work untouched, including indirect changes. Report conflicts. Only run `state-prototyping unlock <dir> <area>` on explicit user instruction.
+- Change the proposal, update reasons and measured values, then repeat validation and review. Mark reviewed tracks progress only.
+- When the user requests a lock, run `state-prototyping lock <dir> <area>`. The default protects the whole flow and tracked dependencies. Name that scope. Use `--files` only when the affected files can be isolated. Include aliased dependencies explicitly. A Before-only lock freezes the baseline without an After check.
+- Report any lock violation immediately. File checks detect outside edits. They cannot prevent arbitrary filesystem writes.
+- Apply only with explicit approval. Follow [apply](references/apply.md). See the [worked example](references/worked-example.md) and [review perspectives](references/perspectives.md).

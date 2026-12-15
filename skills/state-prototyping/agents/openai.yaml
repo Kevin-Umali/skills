@@ -1,4 +1,4 @@
 interface:
   display_name: "State Prototyping"
-  short_description: "Prototype UI states, then ship the approved code"
-  default_prompt: "Use $state-prototyping to prototype this UI and its meaningful states for review before building it."
+  short_description: "Explore real UI journeys and compare proposed changes"
+  default_prompt: "Use $state-prototyping to review this journey, including its recovery paths, with the state-prototyping CLI."

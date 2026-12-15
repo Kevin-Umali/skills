@@ -18,7 +18,7 @@ npx skills update                                             # pull the latest
 npx skills remove state-prototyping
 ```
 
-Or install everything as a plugin, which also adds the state-prototyping edit check as a hook:
+Install the skills as a plugin to enable the CLI edit check when the executable is on your PATH.
 
 ```bash
 claude plugin marketplace add Kevin-Umali/skills && claude plugin install kevin-umali-skills@kevin-umali
@@ -46,17 +46,16 @@ For advice only, try `$go-further How could we simplify this flow?`
 
 ### [state-prototyping](./skills/state-prototyping/SKILL.md)
 
-Prototype a screen or flow with realistic states (loading, empty, error, success) to review before building it. Changes are written as real project code, so the approved prototype moves into the codebase instead of being rebuilt. Invoke it with `/state-prototyping` in Claude Code or `$state-prototyping` in Codex.
+Use `$state-prototyping` to review current UI, build a proposal, or compare both. The skill contains instructions and references. The separate `state-prototyping` CLI provides the local viewer, annotations, validation and lock checks.
 
-- Real states from fictional fixtures, with no live calls.
-- A review shell: searchable states, width and theme switching, and the current screen beside the proposed one.
-- Optional highlights that outline what changed, list each change as `height 48px → 36px`, and give the reason.
-- Proposed changes are copies of the project's own files, kept in the prototype until approval and written in its styling, tokens and components.
-- The numbers each change must render live in one `spec.js` and are measured in the page, not read from class names.
-- On approval the files move into the project, and a parity check confirms the shipped screen matches the prototype.
-- Starters for plain HTML and React on one shared core, scripts to set up, check and measure a prototype, and an optional Vite plugin.
-- It asks first: design references, helper skills and MCP servers, a side-by-side comparison, and highlights.
-- A hook checks the prototype after each edit and reports problems to the agent: in Claude Code once the skill is used, in Codex when installed as the plugin.
+Install the [CLI release](https://github.com/Kevin-Umali/state-prototyping/releases/tag/v0.2.0) with Node.js 22.13 or later before using the skill.
+
+```sh
+npm install -g https://github.com/Kevin-Umali/state-prototyping/releases/download/v0.2.0/kevin-umali-state-prototyping-0.2.0.tgz
+state-prototyping --version
+```
+
+The viewer discovers `.state-prototype/<flow>` and `.state-prototype/<folder>/<flow>` inside your app. Run `state-prototyping dev .` there. The plugin hook invokes the installed CLI after edits when available.
 
 ## Develop
 

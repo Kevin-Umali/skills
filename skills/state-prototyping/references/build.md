@@ -1,20 +1,31 @@
 # Build
 
-## Layout
+## Inventory
 
-```text
-.state-prototype/<flow>/
-  states.js       registry: { id, area, label, description, owner, boundary, limits, fixture }
-  spec.js         numbers and moves (below)
-  notes.js        highlights only: what changed and why, no numbers
-  before/frame.*  production view + fixture view model (React: frame.tsx)
-  after/frame.*   mirror view + the same view model
-  mirror/         changed project files at their project paths
-  shell/          the review UI: open shell/index.html
-  vite.config.mjs Vite projects: the project's config plus the mirror plugin
+Use one directory per journey. The CLI reads `states.js`, `notes.js`, `spec.js` and the selected frames. For a payment card example, pass this inventory to `--states`.
+
+```json
+[
+  {"id":"edit","area":"card","label":"Edit card","description":"Review the draft","transitions":[{"action":"Save","to":"saving"}]},
+  {"id":"saving","area":"card","label":"Saving","description":"Bank response pending","kind":"pending","transitions":[{"action":"Accept","to":"saved","afterMs":1500},{"action":"Decline","to":"declined"}]},
+  {"id":"saved","area":"card","label":"Card saved","description":"Payment method updated","kind":"success"},
+  {"id":"declined","area":"card","label":"Card declined","description":"Draft kept","kind":"error","transitions":[{"action":"Retry","to":"edit"}]}
+]
 ```
 
-Frames read `?state`, `?theme` and `?reset`. Serve from the project root (`npx vite --config <dir>/vite.config.mjs`, or `python3 -m http.server`); `measure-prototype` serves the prototype itself.
+Fill each state's `owner`, `boundary`, `limits` and `fixture` in the generated registry. Optional exports `title` and `entry` override the directory label and first state.
+
+Frames read `state`, `theme` and `reset` query parameters. Use the frame template's state-selection message for interactive transitions. Run `state-prototyping dev .` from the project. Use the canvas to check the journey. Double-click a state or choose Expand to interact with it.
+
+Run flow starts at the entry state and waits for input. Use the prototype's own controls. Full screen gives the app the entire browser viewport. Press Escape to restore the toolbar. Open the state name to rewind. Before submitting, choose Next result to simulate an error. The choice applies once after the usual loading delay. Retry uses the default unless you choose again. Actions still lets you follow an immediate transition. Play starts an optional walkthrough of single paths. Review pauses the run and opens the inspection tools.
+
+Keep the app mounted across transitions. Preserve the template's `data-live-states` marker and `prototype:render-state` listener. Use the event's `detail` as the next state ID. Update the existing view without changing its root key. Wire the real controls to `parent.postMessage({ type: 'prototype:select-state', id }, location.origin)` with a declared destination. Frames without the marker reload on each transition and show “Page preview”.
+
+Model delayed results explicitly. For example, Save enters Saving. Give one outgoing transition from Saving `"afterMs": 1500` to show the result after 1.5 seconds. Leave the other transitions untimed. Use fixture data for the response. Test the draft, scroll position, loading indicator, failure and retry in the running app.
+
+Review Before, After, Split and Slider there when comparison is enabled. Check screen widths and measured changes. Choose Annotate to add feedback on either visible side, then Done. Use Copy preview link to preserve the selected state, view, width and divider. Verify each saved annotation against the side, state, width and theme it records.
+
+Skip the Before section for After-only work. Skip After and measurement for Before-only reviews.
 
 ## Before
 
@@ -22,10 +33,10 @@ Import the production view unchanged and pass it fixture data. If the view calls
 
 ## After: production code in mirror/
 
-Start each changed file with `mirror-file.mjs` (`--new` for a file production doesn't have); it prints the move for `spec.js`.
+Start each changed file with `state-prototyping mirror` (`--new` for a file production doesn't have); it prints the move for `spec.js`.
 
 - **Project conventions.** Its styling system, tokens, scale, shared controls and folder names. If the project writes `text-sm`, write `text-sm`, not `font-size: 14px`.
-- **No patches.** No source rewrites, override CSS, `!important`, variant selectors, or checks for which frame is showing. `check-prototype` errors on them.
+- **No patches.** No source rewrites, override CSS, `!important`, variant selectors, or checks for which frame is showing. `state-prototyping validate` errors on them.
 - **Production imports.** `import { Button } from '@/components/Button'`, never a path into the prototype. The mirror plugin resolves imports from mirror files to the mirror copy when one exists, else production. If an unchanged module imports a mirrored one and the After needs the new version through it, mirror that module too.
 - **Data as props.** Views take a view model and callbacks, with no fetching. To split a view that fetches, keep its file as the container (a `container` move with its `hook`, so callers don't change) and move the markup to a new view file. Frames never render containers.
 - **Pairing.** Keep ids and structure from Before so elements pair in the highlights and parity.
@@ -47,6 +58,9 @@ Write values as rendered CSS (`14px`, `600`, `#21201c`), not token names, so a w
 - `--mode values`: the After renders every matching value and its fonts load. Reading class names is not enough.
 - `--mode parity`: Before and After differ only where `differences` allows. Failures are grouped per element.
 
-One run by hand: `measure.html?mode=values&state=<id>&theme=light&width=1100`; the page title becomes `measure:pass` or `measure:fail`.
 
-The shell itself is tested; read [shell-spec](shell-spec.md) only to change it.
+## Inspect the viewer with UI SDK
+
+Use the viewer's WebMCP tools or `window.agent.snapshot()` in the viewer page to discover named controls. Use `window.agent.query({text: 'Locate'})` to narrow the list. Send `press` or `setValue` steps to `window.agent.act({steps})` using the returned refs. Read the result and refresh refs after navigation.
+
+In Expand, read `window.reviewSnapshot()` for the active state, comparison mode, viewport and transitions. For tracked comparisons wait for measurements on the expected state. Check the recorded values, additions, removals and errors before reaching for screenshots. Use the prototype frame's accessible controls for project interactions. Inspect rendered pixels when checking appearance or overlap. Never accept a confirmation on the user's behalf.
