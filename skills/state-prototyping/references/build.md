@@ -62,10 +62,11 @@ Write values as rendered CSS (`14px`, `600`, `#21201c`), not token names, so a w
 ## Test the live journey
 
 1. Check `state-prototyping list . --json` for the expected flow, entry and destinations. Resolve any catalog error before sharing a link. Confirm that every required frame renders the actual view. Static hosting cannot execute a React starter’s `frame.tsx`.
-2. Start Run flow. Wait for `window.flowSnapshot()?.ready` on the expected state. Check `live`. A false value means the frame reloads between steps. Restore the live listener if the journey needs to preserve drafts or scroll position.
+2. Open the link in a fresh tab. Check that visible canvas cards show their actual previews before touching zoom. Resize once and check again. Start Run flow. Wait for `window.flowSnapshot?.()?.ready` on the expected state. If it stalls, inspect the frame and server errors before restarting. Restarting clears the draft. Check `live`. A false value means the frame reloads between steps. Restore the live listener if the journey needs to preserve drafts or scroll position.
 3. Use the app’s own controls to run the default path. Check the pending view and result. A toolbar transition alone does not prove the app button works.
 4. When a timed response has alternatives, choose **Next result** before clicking the submit button. Check the error, retained draft and retry. Confirm the default outcome returns on the next attempt. For an untimed branch, follow each requested action explicitly.
-5. Try the narrowest supported width and full screen. Check the keyboard, overflow, and the return from Review with a draft in progress. Report any state loss and any external behavior the fixture cannot prove.
+5. For a timed step, open Flow history and dismiss it without choosing a step. Verify the expected result still arrives. Repeat with an explicit pause and verify it stays paused until resumed.
+6. Try the narrowest supported width and full screen. Check the keyboard and overflow. Enter a distinctive draft, open Review, switch themes and return. Check the same field still holds the draft. Report any state loss and any external behavior the fixture cannot prove.
 
 For a static collection of independent screens, review each state directly. Do not invent transitions to enable playback.
 
@@ -73,4 +74,4 @@ For a static collection of independent screens, review each state directly. Do n
 
 Use the viewer's WebMCP tools or `window.agent.snapshot()` in the viewer page to discover named controls. Use `window.agent.query({text: 'Locate'})` to narrow the list. Send `press` or `setValue` steps to `window.agent.act({steps})` using the returned refs. Read the result and refresh refs after navigation.
 
-In Expand, read `window.reviewSnapshot()` for the active state, comparison mode, viewport and transitions. For tracked comparisons wait for measurements on the expected state. Check the recorded values, additions, removals and errors before reaching for screenshots. Use the prototype frame's accessible controls for project interactions. Inspect rendered pixels when checking appearance or overlap. Never accept a confirmation on the user's behalf.
+In Expand, read `window.reviewSnapshot?.()` for the active state, comparison mode, viewport and transitions. For tracked comparisons wait for measurements on the expected state. Check the recorded values, additions, removals and errors before reaching for screenshots. Use the prototype frame's accessible controls for project interactions. Inspect rendered pixels when checking appearance or overlap. Never accept a confirmation on the user's behalf.

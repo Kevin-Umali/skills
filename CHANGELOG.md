@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Expanded state-prototyping checks for missing canvas previews, stalled timers and draft loss when switching themes in Review.
+
 - Added a live journey check for state-prototyping. Verify the actual submit control, delayed results, failed submissions, draft retention and retry before sharing the preview.
 
 ## 0.2.0
