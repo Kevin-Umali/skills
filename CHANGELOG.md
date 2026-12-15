@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Added `go-further` to investigate short requests, test ambitious alternatives, and report verified results in plain English. It distinguishes questions from change requests, adapts to the intended audience, and preserves preferences across the work.
+- Added `go-further` to investigate short requests, test ambitious alternatives, and report verified results in plain English. It distinguishes questions from change requests, states minor assumptions, and asks before decisions that change the goal, scope, or permissions.
 
 ## 0.1.4
 

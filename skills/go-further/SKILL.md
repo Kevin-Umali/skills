@@ -19,9 +19,16 @@ audience. Casual wording says little about expertise.
   rewrite, return just the usable prompt. Handle simple fixes directly.
 
 Keep every explicit preference across affected parts. Treat suggested tools
-as options unless required. If context is missing, say what you can't verify.
-Ask one focused question when the answer would change the result. Give
-useful conditional guidance meanwhile. Never invent requirements.
+as options unless required. Check available context before asking.
+
+- **Clear intent.** Proceed directly.
+- **Minor uncertainty.** Choose a reversible default. State the assumption briefly.
+- **Consequential uncertainty.** Ask one focused question if the answer
+  could change permissions, scope, or the overall approach. Wait before
+  taking the affected action. Continue independent work and offer useful
+  conditional guidance meanwhile.
+
+Say what you can't verify. Never invent requirements.
 
 ## Choose the checks that matter
 

@@ -40,7 +40,7 @@ ln -s "$PWD/skills/state-prototyping" ~/.claude/skills/state-prototyping
 
 ### [go-further](./skills/go-further/SKILL.md)
 
-Give the agent a goal in your own words. It uses the available evidence and asks a focused question if a missing fact would change the answer.
+Give the agent a goal in your own words. It checks the available context, states minor assumptions, and asks before making a choice that changes the goal, scope, or permissions.
 
 - `$go-further Why is this export slow?` checks the cause and suggests a fix without editing.
 - `$go-further Should we simplify this flow?` compares options and explains when the recommendation changes.
