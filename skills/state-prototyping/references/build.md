@@ -59,6 +59,16 @@ Write values as rendered CSS (`14px`, `600`, `#21201c`), not token names, so a w
 - `--mode parity`: Before and After differ only where `differences` allows. Failures are grouped per element.
 
 
+## Test the live journey
+
+1. Check `state-prototyping list . --json` for the expected flow, entry and destinations. Resolve any catalog error before sharing a link. Confirm that every required frame renders the actual view. Static hosting cannot execute a React starter’s `frame.tsx`.
+2. Start Run flow. Wait for `window.flowSnapshot()?.ready` on the expected state. Check `live`. A false value means the frame reloads between steps. Restore the live listener if the journey needs to preserve drafts or scroll position.
+3. Use the app’s own controls to run the default path. Check the pending view and result. A toolbar transition alone does not prove the app button works.
+4. When a timed response has alternatives, choose **Next result** before clicking the submit button. Check the error, retained draft and retry. Confirm the default outcome returns on the next attempt. For an untimed branch, follow each requested action explicitly.
+5. Try the narrowest supported width and full screen. Check the keyboard, overflow, and the return from Review with a draft in progress. Report any state loss and any external behavior the fixture cannot prove.
+
+For a static collection of independent screens, review each state directly. Do not invent transitions to enable playback.
+
 ## Inspect the viewer with UI SDK
 
 Use the viewer's WebMCP tools or `window.agent.snapshot()` in the viewer page to discover named controls. Use `window.agent.query({text: 'Locate'})` to narrow the list. Send `press` or `setValue` steps to `window.agent.act({steps})` using the returned refs. Read the result and refresh refs after navigation.

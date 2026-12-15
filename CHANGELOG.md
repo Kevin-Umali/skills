@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added a live journey check for state-prototyping. Verify the actual submit control, delayed results, failed submissions, draft retention and retry before sharing the preview.
+
 ## 0.2.0
 
 - Install the [state-prototyping CLI v0.2.0](https://github.com/Kevin-Umali/state-prototyping/releases/tag/v0.2.0) before upgrading. The skill now ships instructions and references only. The Codex edit hook runs when the CLI is on your PATH.
