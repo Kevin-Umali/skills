@@ -9,7 +9,13 @@ Invented, to show the method.
 | Area | State | Shows |
 | --- | --- | --- |
 | Page | `page-loading`, `page-error`, `page-default`, `page-no-invoices` | Load pending, failure with retry, normal, empty list |
-| Card | `card-declined`, `card-saving` | Decline with draft kept, submit pending |
+| Card | `card-edit`, `card-saving`, `card-declined`, `card-saved` | Edit, submit pending, decline with draft kept, success |
+
+## Test the card journey
+
+Wire Save to `card-saving`. Give its transition to `card-saved` an `afterMs` of 1500. Leave the transition to `card-declined` untimed. Retry returns to `card-saving`.
+
+Choose Declined in Next result before clicking Save. Confirm that Saving appears, the draft survives the decline and Retry succeeds without selecting another result.
 
 ## Build
 
@@ -26,12 +32,12 @@ export const values = [
 ];
 ```
 
-`state-prototyping verify --mode values` first fails with `line-height 24px, expected 20px` (a raw size class kept the old line height); `text-sm` fixes it. After the user requests it, run `state-prototyping lock <dir> card`.
+`state-prototyping verify .state-prototype/billing --mode values` first fails with `line-height 24px, expected 20px` (a raw size class kept the old line height); `text-sm` fixes it. After the user requests it, run `state-prototyping lock <dir> card`.
 
 ## Apply
 
 The user approves applying the proposal and explicitly releases the lock.
 
-`state-prototyping validate` reports `Button.tsx` stale, so the production change is merged into the mirror. Moves: Button, then BillingView, then BillingPage; `main.tsx` is unchanged. Before drops its stub and renders the moved `BillingView` with the same view model as After. Parity shows one failure, a class lost in a merge, fixed in production. Then `mirror/` and the fixtures are deleted.
+`state-prototyping validate .state-prototype/billing` reports `Button.tsx` stale, so the production change is merged into the mirror. Moves: Button, then BillingView, then BillingPage; `main.tsx` is unchanged. Before drops its stub and renders the moved `BillingView` with the same view model as After. Parity shows one failure, a class lost in a merge, fixed in production. Then `mirror/` and the fixtures are deleted.
 
 **Report:** all states at four widths and both themes, values and parity passing. Not verified: the payment provider and real network.
