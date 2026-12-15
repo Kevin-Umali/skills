@@ -38,6 +38,12 @@ ln -s "$PWD/skills/state-prototyping" ~/.claude/skills/state-prototyping
 
 ## Skills
 
+### [go-further](./skills/go-further/SKILL.md)
+
+Try `$go-further Speed up this export.` The agent measures the current runtime, looks for a hidden 10× gain, and tests whether a different approach works. It checks that the output stays correct and reports the measured improvement in plain English.
+
+For advice only, try `$go-further How could we simplify this flow?`
+
 ### [state-prototyping](./skills/state-prototyping/SKILL.md)
 
 Prototype a screen or flow with realistic states (loading, empty, error, success) to review before building it. Changes are written as real project code, so the approved prototype moves into the codebase instead of being rebuilt. Invoke it with `/state-prototyping` in Claude Code or `$state-prototyping` in Codex.

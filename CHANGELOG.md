@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added `go-further` to investigate short requests, set ambitious targets, test alternative approaches, look for hidden gains, and report verified results in plain English.
+
 ## 0.1.4
 
 Production-shaped After (`state-prototyping`)

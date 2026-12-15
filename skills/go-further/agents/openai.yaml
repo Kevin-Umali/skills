@@ -1,0 +1,4 @@
+interface:
+  display_name: "Go Further"
+  short_description: "Find and verify a better solution from a short request"
+  default_prompt: "Use $go-further to improve this and show me how you checked the result."
