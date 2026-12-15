@@ -40,9 +40,11 @@ ln -s "$PWD/skills/state-prototyping" ~/.claude/skills/state-prototyping
 
 ### [go-further](./skills/go-further/SKILL.md)
 
-Try `$go-further Speed up this export.` The agent measures the current runtime, looks for a hidden 10× gain, and tests whether a different approach works. It checks that the output stays correct and reports the measured improvement in plain English.
+Give the agent a goal in your own words. It uses the available evidence and asks a focused question if a missing fact would change the answer.
 
-For advice only, try `$go-further How could we simplify this flow?`
+- `$go-further Why is this export slow?` checks the cause and suggests a fix without editing.
+- `$go-further Should we simplify this flow?` compares options and explains when the recommendation changes.
+- `$go-further Speed up this export.` looks for a 10× gain, makes the change, checks the output and reports measured results.
 
 ### [state-prototyping](./skills/state-prototyping/SKILL.md)
 
