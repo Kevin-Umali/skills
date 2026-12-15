@@ -2,11 +2,9 @@
 
 ## Unreleased
 
-- Updated state-prototyping guidance for live in-place transitions, timed outcomes, full-screen playback, and testing alternate paths.
-
-- Moved the state-prototyping runtime to a separate CLI with machine-readable discovery and direct links to individual states. Added guidance for reading UI SDK controls and measurements without screenshots. The skill now guides journey reviews, Before-only and After-only previews, annotations, measured comparisons and explicit locks. The Codex edit hook uses the installed CLI when available.
-
-- Added `go-further` to investigate short requests, set ambitious targets, test alternative approaches, look for hidden gains, and report verified results in plain English.
+- Install the [state-prototyping CLI v0.2.0](https://github.com/Kevin-Umali/state-prototyping/releases/tag/v0.2.0) before upgrading. The skill now ships instructions and references only. The Codex edit hook runs when the CLI is on your PATH.
+- Run UI journeys with real components, choose the next result before submitting, and test recovery in full screen. Compare changes, annotate states and protect approved areas with locks.
+- Added `go-further` to investigate short requests, test ambitious alternatives, and report verified results in plain English. It distinguishes questions from change requests, states minor assumptions, and asks before decisions that change the goal, scope, or permissions.
 
 ## 0.1.4
 
