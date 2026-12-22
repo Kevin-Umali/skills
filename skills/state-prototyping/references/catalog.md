@@ -6,7 +6,7 @@ Offer the few that fit; the user picks or chooses none. Load nothing by default.
 | --- | --- |
 | `tactile-design` | Layered, quiet product UI: hierarchy, forms, menus, light and dark |
 | `interaction-design` | Microinteractions, feedback states |
-| `better-interface` | Ranked whole-interface review; then one domain each: `better-accessibility`, `better-colors`, `better-layout`, `better-typography`, `better-ui` (surfaces, icons, motion), `better-writing` (labels, errors, empty states) |
+| `better-interface` | Ranked whole-interface review; then one domain each: `better-accessibility`, `better-colors`, `better-layout`, `better-typography`, `better-ui` (surfaces, icons), `better-motion` (motion), `better-writing` (labels, errors, empty states) |
 | `emil-design-eng`, `animate`, `animate-expo` (React Native), `animation-vocabulary`, `find-animation-opportunities`, `improve-animations`, `review-animations` | Motion craft, naming, audits |
 | `prototype`, `pick-ui-library` | Only on an explicit request for alternatives behind a picker, or a UI library choice |
 | `transitions-dev`, `transitions-polish`, `transitions-ui-generation` | Ready-made web transitions, tuning, explicit generation-style reveals |
