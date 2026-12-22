@@ -9,7 +9,3 @@ Run `npm run check-frontmatter` after touching any `SKILL.md`.
 Skills must work without any one framework. Put stack-specific code in a clearly named asset folder (for example `assets/<thing>/react/`) and keep it optional.
 
 Never put machine-specific details in a skill: absolute paths, usernames, home directories or lockfile locations.
-
-Code in `assets/` is meant to be read and adapted. Prefer `const` arrow functions, name module-level constants in `SCREAMING_SNAKE_CASE`, use descriptive names (no single letters), and keep every file under 500 lines. Logic shared by more than one starter lives in that skill's `core/`, never copied.
-
-When a skill ships starters for more than one stack, they must behave the same. Run the same checks on each before saying they are aligned.

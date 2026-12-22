@@ -30,6 +30,9 @@ as options unless required. Check available context before asking.
 
 Say what you can't verify. Never invent requirements.
 
+If the settled work should run unattended or across several agents, continue with
+the `brief-to-proof` skill if it is installed. Otherwise finish here.
+
 ## Choose the checks that matter
 
 - **Evidence.** Start with primary material or reproduce the problem. What

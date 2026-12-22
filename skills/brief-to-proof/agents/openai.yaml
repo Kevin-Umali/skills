@@ -1,0 +1,4 @@
+interface:
+  display_name: "Brief to Proof"
+  short_description: "Set up unattended work, agents and their settings"
+  default_prompt: "Use $brief-to-proof to write an overnight goal for this project, ready to paste."

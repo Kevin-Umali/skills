@@ -1,7 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.2.1
 
+- Added `brief-to-proof` to set up unattended work, parallel agents, agent settings and rules, and AI app prompts, with separate Codex and Claude Code references.
+- `go-further` now hands settled work to `brief-to-proof` when it should run unattended or across several agents.
+- The state-prototyping catalog now lists `better-motion` for motion instead of `better-ui`.
+- Removed the contributor rules for bundled starters and their shared `core/`, which moved to the standalone CLI.
 - Expanded state-prototyping checks for missing canvas previews, stalled timers and draft loss when switching themes in Review.
 
 - Added a live journey check for state-prototyping. Verify the actual submit control, delayed results, failed submissions, draft retention and retry before sharing the preview.

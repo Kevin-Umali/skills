@@ -38,6 +38,22 @@ ln -s "$PWD/skills/state-prototyping" ~/.claude/skills/state-prototyping
 
 ## Skills
 
+### [brief-to-proof](./skills/brief-to-proof/SKILL.md)
+
+Set up work that runs without you, and the agent that does it. For ordinary coding, reviews and questions, just ask your agent. It doesn't need this skill.
+
+| You want to | Type this in Codex (use `/` in Claude Code) |
+| --- | --- |
+| Leave a task running overnight | `$brief-to-proof write an overnight goal that ends when the tests pass` |
+| Finish a list while you're away | `$brief-to-proof work through TODO.md, I'm offline until tomorrow` |
+| Improve one number, such as build time | `$brief-to-proof get the build time down overnight` |
+| Split work across agents | `$brief-to-proof split this audit across three agents` |
+| Keep secrets away from the agent | `$brief-to-proof stop Codex from reading .env files` |
+| Approve risky commands first | `$brief-to-proof ask me before every git push` |
+| Clean up old rules | `$brief-to-proof clean up my AGENTS.md` |
+| Check whether a rule or skill helps | `$brief-to-proof test whether this skill changes anything` |
+| Move an app to a newer model | `$brief-to-proof move this app to claude-opus-5-6` |
+
 ### [go-further](./skills/go-further/SKILL.md)
 
 Give the agent a goal in your own words. It checks the available context, states minor assumptions, and asks before making a choice that changes the goal, scope, or permissions.
