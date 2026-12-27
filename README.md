@@ -75,6 +75,19 @@ state-prototyping --version
 
 The viewer discovers `.state-prototype/<flow>` and `.state-prototype/<folder>/<flow>` inside your app. Run `state-prototyping dev .` there. The plugin hook invokes the installed CLI after edits when available.
 
+### [replay-failures](./skills/replay-failures/SKILL.md)
+
+Turn mistakes that agents keep making in your project into cases you can run again. Then change the rules, skills or tools until the mistakes stop, with a score before and after.
+
+| You want to | Type this in Codex (use `/` in Claude Code) |
+| --- | --- |
+| Turn past mistakes into an eval | `$replay-failures look at my past sessions here` |
+| Stop one habit | `$replay-failures agents keep translating texts themselves` |
+| Check a rule or skill change | `$replay-failures did my AGENTS.md change help?` |
+| Check a new model | `$replay-failures run our cases on the new model` |
+
+Each case gives Claude Code, Codex or another agent the same task in a clean copy of a small project, and a short check judges the files it left behind. Your personal rules and skills stay out of the runs. Real runs use your subscription or API credit, so the skill says what they will cost first.
+
 ### [worth-fixing](./skills/worth-fixing/SKILL.md)
 
 Find the problem most worth fixing in a codebase, fix it and prove it. Every lead has to survive an attempt to prove it wrong. Ask a question to get a report. Ask for a fix to get a change, left uncommitted.

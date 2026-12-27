@@ -1,0 +1,4 @@
+interface:
+  display_name: "Replay Failures"
+  short_description: "Turn mistakes agents keep making into repeatable cases, then fix the cause"
+  default_prompt: "Use $replay-failures to find a mistake agents keep making in this project, make it happen again, and fix the rules until it stops."
