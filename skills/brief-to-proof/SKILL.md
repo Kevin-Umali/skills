@@ -21,8 +21,17 @@ asked. Keep only these rules:
 - **Prove it once.** Run one check that would fail if the work were wrong,
   together with the project's tests. Don't repeat a check that passed. Use
   temporary files for test data, never the project's own.
-- **Names hide.** Before you delete or rename something, search config, strings,
-  scripts and docs for it.
+- **Decide when the evidence is clear.** Compare the same workload and check
+  the outputs. Repeat measurements only if required or if the variation
+  could change the decision.
+- **Limit heavy jobs.** Start with one. Check available resources before
+  running more at once, including across agents.
+- **Clean as you go.** Track the scratch files and temporary processes you
+  create for this task. Remove those files when done. Stop those processes
+  and verify they exited unless asked to keep them running. Preserve user
+  files, deliverables and shared caches. Check for leftovers even after failure.
+- **Names hide.** Before you delete or rename anything in the project,
+  search config, strings, scripts and docs for it.
 - **Report briefly.** The result, the proof, then anything failed, assumed or
   not checked.
 

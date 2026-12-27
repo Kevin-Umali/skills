@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `brief-to-proof` and its templates now limit concurrent heavy jobs, check for leftover scratch files and processes, and explain when to stop repeating measurements.
+
 ## 0.3.0
 
 - Added `worth-fixing` to find the problem most worth fixing in a codebase, fix it and prove it. It asks what is wrong today, what wastes time and money, and what makes the next change risky, and takes a word for what to look for: `bugs`, `hotspots`, `docs`, `security`, `speed`, `cost`, `setup`, `history`, `cleanup`, `tests` or `rules`. `quick`, `report-only`, `everything` and `10x` set how far to go.
