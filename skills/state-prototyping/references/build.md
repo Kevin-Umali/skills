@@ -15,7 +15,7 @@ Use one directory per journey. The CLI reads `states.js`, `notes.js`, `spec.js` 
 
 Fill each state's `owner`, `boundary`, `limits` and `fixture` in the generated registry. Optional exports `title` and `entry` override the directory label and first state.
 
-Frames read `state`, `theme` and `reset` query parameters. Use the frame template's state-selection message for interactive transitions. Run `state-prototyping dev .` from the project. Use the canvas to check the journey. Double-click a state or choose Expand to interact with it.
+Frames read `state`, `theme` and `reset` query parameters. Use the frame template's state-selection message for interactive transitions. Run `state-prototyping dev .` from the project. Use the canvas to check the journey. From v0.2.1, a large journey opens on its current state. Choose Fit to view to see every state. Double-click a state or choose Expand to interact with it.
 
 Run flow starts at the entry state and waits for input. Use the prototype's own controls. Full screen gives the app the entire browser viewport. Press Escape to restore the toolbar. Open the state name to rewind. Before submitting, choose Next result to simulate an error. The choice applies once after the usual loading delay. Retry uses the default unless you choose again. Actions still lets you follow an immediate transition. Play starts an optional walkthrough of single paths. Review pauses the run and opens the inspection tools.
 
@@ -74,4 +74,4 @@ For a static collection of independent screens, review each state directly. Do n
 
 Use the viewer's WebMCP tools or `window.agent.snapshot()` in the viewer page to discover named controls. Use `window.agent.query({text: 'Locate'})` to narrow the list. Send `press` or `setValue` steps to `window.agent.act({steps})` using the returned refs. Read the result and refresh refs after navigation.
 
-In Expand, read `window.reviewSnapshot?.()` for the active state, comparison mode, viewport and transitions. For tracked comparisons wait for measurements on the expected state. Check the recorded values, additions, removals and errors before reaching for screenshots. Use the prototype frame's accessible controls for project interactions. Inspect rendered pixels when checking appearance or overlap. Never accept a confirmation on the user's behalf.
+In Expand, read `window.reviewSnapshot?.()` for the active state, comparison mode, viewport and transitions. For tracked comparisons wait for measurements on the expected state. Check the recorded values, additions, removals and errors before reaching for screenshots. From v0.2.1, `Next: <state>` appears after the user marks a state reviewed. It opens the closest state that still needs a review and stays hidden while a flow runs. Use the prototype frame's accessible controls for project interactions. Inspect rendered pixels when checking appearance or overlap. Never accept a confirmation on the user's behalf.

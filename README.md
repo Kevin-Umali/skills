@@ -66,10 +66,10 @@ Give the agent a goal in your own words. It checks the available context, states
 
 Use `$state-prototyping` to review current UI, build a proposal, or compare both. The skill contains instructions and references. The separate `state-prototyping` CLI provides the local viewer, annotations, validation and lock checks.
 
-Install the [CLI release](https://github.com/Kevin-Umali/state-prototyping/releases/tag/v0.2.0) with Node.js 22.13 or later before using the skill.
+Install the [CLI release](https://github.com/Kevin-Umali/state-prototyping/releases/tag/v0.2.1) with Node.js 22.13 or later before using the skill.
 
 ```sh
-npm install -g https://github.com/Kevin-Umali/state-prototyping/releases/download/v0.2.0/kevin-umali-state-prototyping-0.2.0.tgz
+npm install -g https://github.com/Kevin-Umali/state-prototyping/releases/download/v0.2.1/kevin-umali-state-prototyping-0.2.1.tgz
 state-prototyping --version
 ```
 

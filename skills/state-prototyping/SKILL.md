@@ -9,7 +9,7 @@ Give the reviewer one local link to a working journey. Keep production unchanged
 
 ## Start
 
-Use the separate [state-prototyping CLI](https://github.com/Kevin-Umali/state-prototyping/releases/tag/v0.2.0) (Node 22.13+). Check `state-prototyping --version` first. If the command is missing or predates v0.2.0, use the [release instructions](https://github.com/Kevin-Umali/state-prototyping/releases/tag/v0.2.0) or a trusted checkout. Run `state-prototyping detect .` in the app. When working from a trusted CLI checkout, `node <cli-checkout>/cli.mjs` works in place of the installed command. Never guess a registry package or run an unfamiliar checkout.
+Use the separate [state-prototyping CLI](https://github.com/Kevin-Umali/state-prototyping/releases/latest) (Node 22.13+). Check `state-prototyping --version` first. If the command is missing or older than the [latest release](https://github.com/Kevin-Umali/state-prototyping/releases/latest), follow that release's install instructions or use a trusted checkout. Run `state-prototyping detect .` in the app. When working from a trusted CLI checkout, `node <cli-checkout>/cli.mjs` works in place of the installed command. Never guess a registry package or run an unfamiliar checkout.
 
 Run `state-prototyping list . --json` to find existing flows, locks and feedback. Review project code before loading its executable registry and Vite configuration. Reuse the current flow where possible. Never reinitialize a populated directory to iterate.
 
