@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0
+
+- Added `worth-fixing` to find the problem most worth fixing in a codebase, fix it and prove it. It asks what is wrong today, what wastes time and money, and what makes the next change risky, and takes a word for what to look for: `bugs`, `hotspots`, `docs`, `security`, `speed`, `cost`, `setup`, `history`, `cleanup`, `tests` or `rules`. `quick`, `report-only`, `everything` and `10x` set how far to go.
+- `worth-fixing` proves a fix by putting the old code back in a temporary copy, where the new test must fail. It tests your tests the same way, with planted mistakes.
+- Added `replay-failures` to turn mistakes that agents keep making into cases you can run again, then change the rules, skills or tools until they stop.
+- `replay-failures` runs Claude Code, Codex or another agent on the same tasks in clean copies of small projects, without personal rules and skills, and compares the project rules before and after a change.
+- `go-further` now hands requests to find what to fix in a codebase to `worth-fixing`.
+- `state-prototyping` checks the installed CLI against the latest release. It also covers the v0.2.1 viewer, which opens large journeys on the current state and offers the next state to review.
+
 ## 0.2.1
 
 - Added `brief-to-proof` to set up unattended work, parallel agents, agent settings and rules, and AI app prompts, with separate Codex and Claude Code references.

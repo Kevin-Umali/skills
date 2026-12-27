@@ -31,7 +31,8 @@ as options unless required. Check available context before asking.
 Say what you can't verify. Never invent requirements.
 
 If the settled work should run unattended or across several agents, continue with
-the `brief-to-proof` skill if it is installed. Otherwise finish here.
+the `brief-to-proof` skill if it is installed. If the request is to find what to fix
+in a codebase, use `worth-fixing` if it is installed. Otherwise finish here.
 
 ## Choose the checks that matter
 

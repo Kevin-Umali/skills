@@ -66,14 +66,63 @@ Give the agent a goal in your own words. It checks the available context, states
 
 Use `$state-prototyping` to review current UI, build a proposal, or compare both. The skill contains instructions and references. The separate `state-prototyping` CLI provides the local viewer, annotations, validation and lock checks.
 
-Install the [CLI release](https://github.com/Kevin-Umali/state-prototyping/releases/tag/v0.2.0) with Node.js 22.13 or later before using the skill.
+Install the [CLI release](https://github.com/Kevin-Umali/state-prototyping/releases/tag/v0.2.1) with Node.js 22.13 or later before using the skill.
 
 ```sh
-npm install -g https://github.com/Kevin-Umali/state-prototyping/releases/download/v0.2.0/kevin-umali-state-prototyping-0.2.0.tgz
+npm install -g https://github.com/Kevin-Umali/state-prototyping/releases/download/v0.2.1/kevin-umali-state-prototyping-0.2.1.tgz
 state-prototyping --version
 ```
 
 The viewer discovers `.state-prototype/<flow>` and `.state-prototype/<folder>/<flow>` inside your app. Run `state-prototyping dev .` there. The plugin hook invokes the installed CLI after edits when available.
+
+### [replay-failures](./skills/replay-failures/SKILL.md)
+
+Turn mistakes that agents keep making in your project into cases you can run again. Then change the rules, skills or tools until the mistakes stop, with a score before and after.
+
+| You want to | Type this in Codex (use `/` in Claude Code) |
+| --- | --- |
+| Turn past mistakes into an eval | `$replay-failures look at my past sessions here` |
+| Stop one habit | `$replay-failures agents keep translating texts themselves` |
+| Check a rule or skill change | `$replay-failures did my AGENTS.md change help?` |
+| Check a new model | `$replay-failures run our cases on the new model` |
+
+Each case gives Claude Code, Codex or another agent the same task in a clean copy of a small project, and a short check judges the files it left behind. Your personal rules and skills stay out of the runs. Real runs use your subscription or API credit, so the skill says what they will cost first.
+
+### [worth-fixing](./skills/worth-fixing/SKILL.md)
+
+Find the problem most worth fixing in a codebase, fix it and prove it. Every lead has to survive an attempt to prove it wrong. Ask a question to get a report. Ask for a fix to get a change, left uncommitted.
+
+- `$worth-fixing what should I fix here?`
+- `$worth-fixing clean this up before merge`
+- `$worth-fixing would our tests catch a real mistake?`
+
+You can also say what to look for. Words combine, and you can add a path: `$worth-fixing src/export speed cost`.
+
+| Type | It looks for |
+| --- | --- |
+| `bugs` | Wrong results, edge cases, failures halfway |
+| `hotspots` | Files that keep getting fixed, and the cause nobody removed |
+| `docs` | Examples, options and promises that the code doesn't keep |
+| `security` | Outside data that reaches something risky, missing permission checks |
+| `cleanup` | Code nobody needs, and one change that needs edits in many places (`slop` works too) |
+| `speed` | What people, builds and CI wait for |
+| `cost` | Queries, tokens, traffic and jobs that cost money |
+| `setup` | What stops a new person or agent from getting the project to run |
+| `tests` | Mistakes your tests would miss, and tests that only cost time |
+| `rules` | Project rules that agents keep breaking |
+| `history` | What slowed agents down in this project's past sessions, with any agent that saves them |
+
+Then say how far to go: `$worth-fixing bugs report-only`.
+
+| Type | What happens |
+| --- | --- |
+| nothing | Fixes the best leads, one at a time |
+| `quick` | Fixes one thing, then stops |
+| `report-only` | Changes nothing (`audit` works too) |
+| `everything` | Lists every problem it can prove, which costs more (`deep` works too) |
+| `10x` | Aims for ten times better and reports the measured gain |
+
+To prove a fix, it puts the old code back in a temporary copy and checks that the new test fails there. It tests your tests the same way, with one planted mistake at a time.
 
 ## Develop
 

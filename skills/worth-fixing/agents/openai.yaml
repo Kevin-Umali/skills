@@ -1,0 +1,4 @@
+interface:
+  display_name: "Worth Fixing"
+  short_description: "Find the problem most worth fixing, fix it and prove it"
+  default_prompt: "Use $worth-fixing to find what is most worth fixing in this project, fix it and show me the proof."

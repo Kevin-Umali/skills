@@ -17,7 +17,8 @@ unrelated. Only the first should be flagged.
 
 **Test a rule or skill.** Run the same tasks with and without it, on the same
 model and settings. Score files and commands, not wording. Include a task that
-must not trigger it. If the plain run does as well, delete it.
+must not trigger it. If the plain run does as well, delete it. For mistakes that keep
+coming back, use the `replay-failures` skill if it is installed.
 
 **Keep notes between chats.** Save only a decision and its reason, a problem and
 its fix, or a new command. Use the project's notes folder, or `docs/wiki/` with an
