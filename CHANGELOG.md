@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- `state-prototyping` can now build several numbered versions of a screen, each with its own link. You choose one or combine parts, and it deletes the rest once you agree.
+- `state-prototyping` tests designs with worst-case data, such as long names, missing fields and too many items.
+- `state-prototyping` keeps your project's colors, type and components as they are, unless you ask for a new look or the project has none.
+- `state-prototyping` checks how a proposal looks before showing it, and uses `unslop-ui` for that when it is installed.
+- `state-prototyping` can polish one design in rounds. A fresh agent compares screenshots without knowing which is newer, the best design stays until one beats it, and the original can win.
+- The `state-prototyping` catalog adds `break-ui`, says when to use each design helper, and sets who wins when they disagree.
 - `brief-to-proof` and its templates now limit concurrent heavy jobs, check for leftover scratch files and processes, and explain when to stop repeating measurements.
 
 ## 0.3.0

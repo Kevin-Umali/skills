@@ -64,7 +64,7 @@ Give the agent a goal in your own words. It checks the available context, states
 
 ### [state-prototyping](./skills/state-prototyping/SKILL.md)
 
-Use `$state-prototyping` to review current UI, build a proposal, or compare both. The skill contains instructions and references. The separate `state-prototyping` CLI provides the local viewer, annotations, validation and lock checks.
+Use `$state-prototyping` to review current UI, build a proposal, compare both, or choose between several versions of a screen. It also tests designs with worst-case data and can polish one design in rounds, keeping the best until something beats it. The skill contains instructions and references. The separate `state-prototyping` CLI provides the local viewer, annotations, validation and lock checks.
 
 Install the [CLI release](https://github.com/Kevin-Umali/state-prototyping/releases/tag/v0.2.1) with Node.js 22.13 or later before using the skill.
 
